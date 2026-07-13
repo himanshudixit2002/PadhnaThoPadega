@@ -1,0 +1,88 @@
+import type { DSTopic } from "./types";
+
+export const ALL_TOPICS: DSTopic[] = [
+  "Array",
+  "Hash Map",
+  "Two Pointers",
+  "Sliding Window",
+  "Stack",
+  "Queue",
+  "String",
+  "Tree",
+  "BST",
+  "Heap",
+  "Trie",
+  "Graph",
+  "Union-Find",
+  "BFS",
+  "DFS",
+  "DP",
+  "Recursion",
+  "Backtracking",
+  "Greedy",
+  "Intervals",
+  "Sorting",
+  "Linked List",
+  "Bit Manipulation",
+  "Math",
+];
+
+const TOPIC_VAR: Record<DSTopic, string> = {
+  Array: "var(--topic-array)",
+  "Hash Map": "var(--topic-hash-map)",
+  Stack: "var(--topic-stack)",
+  Queue: "var(--topic-queue)",
+  Tree: "var(--topic-tree)",
+  BST: "var(--topic-bst)",
+  Heap: "var(--topic-heap)",
+  Graph: "var(--topic-graph)",
+  DP: "var(--topic-dp)",
+  "Two Pointers": "var(--topic-two-pointers)",
+  "Sliding Window": "var(--topic-sliding-window)",
+  Intervals: "var(--topic-intervals)",
+  Sorting: "var(--topic-sorting)",
+  Greedy: "var(--topic-greedy)",
+  Recursion: "var(--topic-recursion)",
+  Backtracking: "var(--topic-backtracking)",
+  String: "var(--topic-string)",
+  "Linked List": "var(--topic-linked-list)",
+  Trie: "var(--topic-trie)",
+  "Union-Find": "var(--topic-union-find)",
+  "Bit Manipulation": "var(--topic-bit-manipulation)",
+  Math: "var(--topic-math)",
+  BFS: "var(--topic-bfs)",
+  DFS: "var(--topic-dfs)",
+};
+
+export function topicColor(topic: DSTopic): string {
+  return TOPIC_VAR[topic];
+}
+
+export type TopicMeta = { color: string; blurb: string };
+
+export const TOPIC_META: Record<DSTopic, TopicMeta> = {
+  Array: { color: TOPIC_VAR.Array, blurb: "Indexed sequences and in-place manipulation." },
+  "Hash Map": { color: TOPIC_VAR["Hash Map"], blurb: "O(1) lookups for counting, grouping, and pairing." },
+  Stack: { color: TOPIC_VAR.Stack, blurb: "Last-in-first-out for nesting and undo flows." },
+  Queue: { color: TOPIC_VAR.Queue, blurb: "First-in-first-out for fair ordering and BFS." },
+  Tree: { color: TOPIC_VAR.Tree, blurb: "Hierarchical traversal and recursion practice." },
+  BST: { color: TOPIC_VAR.BST, blurb: "Ordered binary trees with log-time search." },
+  Heap: { color: TOPIC_VAR.Heap, blurb: "Priority queues and top-k selections." },
+  Graph: { color: TOPIC_VAR.Graph, blurb: "Nodes, edges, and connectivity problems." },
+  DP: { color: TOPIC_VAR.DP, blurb: "Overlapping subproblems and optimal substructure." },
+  "Two Pointers": { color: TOPIC_VAR["Two Pointers"], blurb: "Converging pointers over sorted or paired data." },
+  "Sliding Window": { color: TOPIC_VAR["Sliding Window"], blurb: "Subarray/substring ranges with movable bounds." },
+  Intervals: { color: TOPIC_VAR.Intervals, blurb: "Ranges, overlaps, and merging on a timeline." },
+  Sorting: { color: TOPIC_VAR.Sorting, blurb: "Orderings that unlock downstream algorithms." },
+  Greedy: { color: TOPIC_VAR.Greedy, blurb: "Local best choices that yield global optima." },
+  Recursion: { color: TOPIC_VAR.Recursion, blurb: "Self-referential breakdown of a problem." },
+  Backtracking: { color: TOPIC_VAR.Backtracking, blurb: "Exploring choices and undoing dead ends." },
+  String: { color: TOPIC_VAR.String, blurb: "Character sequences, matching, and parsing." },
+  "Linked List": { color: TOPIC_VAR["Linked List"], blurb: "Pointer-based nodes and re-linking tricks." },
+  Trie: { color: TOPIC_VAR.Trie, blurb: "Prefix trees for fast string lookup." },
+  "Union-Find": { color: TOPIC_VAR["Union-Find"], blurb: "Disjoint sets with near-constant merges." },
+  "Bit Manipulation": { color: TOPIC_VAR["Bit Manipulation"], blurb: "Arithmetic via bitwise operators." },
+  Math: { color: TOPIC_VAR.Math, blurb: "Number theory, counting, and formulas." },
+  BFS: { color: TOPIC_VAR.BFS, blurb: "Breadth-first exploration level by level." },
+  DFS: { color: TOPIC_VAR.DFS, blurb: "Depth-first traversal to the leaves and back." },
+};

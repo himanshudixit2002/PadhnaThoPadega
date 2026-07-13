@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  firebaseUid  String   @unique
+  email        String?
+  displayName  String?
+  photoUrl     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  progress     ProblemProgress[]
+  bookmarks    StepBookmark[]
+  notes        ProblemNote[]
+  quizResults  QuizResult[]
+
+  @@index([firebaseUid])
+}
+
+model ProblemProgress {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemSlug  String
+  stepIndex    Int      @default(0)
+  completed    Boolean  @default(false)
+  lastViewedAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([userId, problemSlug])
+  @@index([problemSlug])
+}
+
+model StepBookmark {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemSlug String
+  stepIndex   Int
+  label       String?
+  createdAt   DateTime @default(now())
+
+  @@unique([userId, problemSlug, stepIndex])
+  @@index([problemSlug])
+}
+
+model ProblemNote {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemSlug String
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, problemSlug])
+}
+
+model QuizResult {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemSlug String
+  stepIndex   Int
+  correct     Boolean
+  createdAt   DateTime @default(now())
+
+  @@index([userId, problemSlug])
+}

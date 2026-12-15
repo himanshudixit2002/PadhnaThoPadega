@@ -14,3 +14,4 @@ verifyDepsBeforeRun: false
 overrides:
   '@grpc/grpc-js': ^1.13.6
   effect: ^3.22.1
+  deepmerge-ts: ^8.0.0

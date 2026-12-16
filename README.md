@@ -1,8 +1,8 @@
 # PadhnaThoPadega
 
-Step through LeetCode solutions one operation at a time and watch the data structure change as the code runs.
+Reading a solution and actually getting it are two different things. PadhnaThoPadega lets you watch the code run, one step at a time.
 
-PadhnaThoPadega ("if you study, you'll learn") turns DSA problems into animated dry-runs. Each step shows the line of code being executed, the variables it touches, and what happens to the array, stack, tree or graph underneath. Solutions come in Java, Python and C++.
+The name means "if you study, you'll learn". Pick a LeetCode problem and you see the line that's running, the variables it touches, and what happens to the array, stack, tree or graph underneath. Solutions are in Java, Python and C++.
 
 ## What's inside
 
@@ -93,4 +93,4 @@ docs/ROADMAP.md              planned improvements
 
 ## Roadmap
 
-Planned work is in [docs/ROADMAP.md](docs/ROADMAP.md). Issues and pull requests for new visualizations are welcome.
+What's coming next is in [docs/ROADMAP.md](docs/ROADMAP.md). If you want a problem visualized, open an issue, or send a pull request if you'd like to build it yourself.
